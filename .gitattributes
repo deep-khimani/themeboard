@@ -1,0 +1,4 @@
+# Normalize line endings in the repo; Windows checkouts get CRLF (core.autocrlf).
+* text=auto
+# Git runs hooks with sh, which fails on CRLF.
+.githooks/* text eol=lf

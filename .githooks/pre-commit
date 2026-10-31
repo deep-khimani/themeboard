@@ -1,0 +1,4 @@
+#!/bin/sh
+# Stops a commit that contains likely secrets or a .env file; same patterns as Claude's write hook.
+# Enabled per clone with: git config core.hooksPath .githooks
+exec powershell.exe -NoProfile -ExecutionPolicy Bypass -File .claude/hooks/secrets.ps1 -Staged
