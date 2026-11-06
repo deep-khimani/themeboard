@@ -7,8 +7,8 @@
 secrets/
 
 # Claude Code: hook logs and personal settings stay on this machine.
-.claude/logs/
-.claude/settings.local.json
+.claude
+.githooks
 CLAUDE.local.md
 
 # Dependencies and build output
