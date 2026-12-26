@@ -73,6 +73,16 @@ it('saves the last change when the page closes, without asking', () => {
   expect(stored()).toBe('Second');
 });
 
+// Phones close a page without "beforeunload".
+it.each([
+  ['hidden', () => document.dispatchEvent(new Event('visibilitychange'))],
+  ['closed', () => window.dispatchEvent(new Event('pagehide'))],
+])('saves the last change at once when the page is %s', (_, leave) => {
+  change(second);
+  act(() => void leave());
+  expect(stored()).toBe('Second');
+});
+
 it('stops when another tab has saved, and never writes over its version', () => {
   localStorage.setItem(SAVE_KEY, JSON.stringify({ ...first, name: 'Other tab' }));
   act(() => void window.dispatchEvent(new StorageEvent('storage', { key: SAVE_KEY })));
