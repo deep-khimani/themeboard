@@ -1,0 +1,18 @@
+<!doctype html>
+<!--
+  What: the empty page inside the studio's canvas iframe.
+  Why:  a real page has its own width, so media queries follow the preview size, and its own
+        styles, so the studio and the design cannot affect each other.
+  How:  the studio draws the widgets into <body>. The script adds the same page behaviour that
+        exported code gets (tabs, dialogs, ...).
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>Canvas</title>
+    <script type="module" src="/src/canvas/frame.ts"></script>
+  </head>
+  <body></body>
+</html>

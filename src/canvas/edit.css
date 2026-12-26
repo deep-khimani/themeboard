@@ -1,0 +1,74 @@
+/*
+ * What: styles that the canvas has only while editing.
+ * Why:  a page that is being edited must hold still, show empty containers and mark the
+ *       selected widget. None of this belongs in the preview or in an export.
+ * How:  the studio adds this text to the styles of the canvas. It also sets --unit on <body>:
+ *       one pixel on the user's screen, whatever the zoom, so marks and labels keep their size.
+ * Connected files: studio/Canvas.tsx (loads it as text and draws the marks), widgets/render.tsx
+ *       (adds the data-attributes while editing).
+ * Imports: none.
+ */
+
+/* The marks are placed from the top left corner of the body. */
+body { position: relative; }
+
+/* ---------- The page holds still ---------- */
+.page, .page *, .page ::before, .page ::after { animation: none !important; transition: none !important; }
+.page { --move-hover: none !important; --move-press: none !important; user-select: none; }
+.page, .page * { cursor: default; }
+.page :is(.ui-hover-lift, .ui-hover-grow):hover { transform: none; }
+/* Inputs and players would keep clicks and drags to themselves. */
+.page :is(input, textarea, select, iframe, video, audio) { pointer-events: none; }
+
+/* ---------- Things that need to be seen while editing ---------- */
+/* An empty container says so and has room for a drop. */
+.page [data-empty]::after {
+  content: attr(data-empty) ': drop a widget here';
+  grid-column: 1 / -1;
+  align-self: stretch;
+  justify-self: stretch;
+  display: grid;
+  place-items: center;
+  min-width: calc(110 * var(--unit));
+  min-height: calc(48 * var(--unit));
+  padding: calc(8 * var(--unit));
+  font: 500 calc(12 * var(--unit)) / 1.3 system-ui, sans-serif;
+  letter-spacing: 0;
+  text-align: center;
+  text-transform: none;
+  color: inherit;
+  border: calc(1.5 * var(--unit)) dashed color-mix(in srgb, currentColor 45%, transparent);
+  border-radius: 8px;
+}
+/* A widget that starts hidden is faded, not gone. */
+.page [data-starts-hidden] { opacity: 0.5; }
+/* A dialog lies open in the page. */
+.page .ui-dialog { position: relative; max-height: none; margin: 12px auto; overflow: visible; }
+/* The text that is being edited in place. */
+.page [contenteditable] { cursor: text; user-select: text; outline: calc(2 * var(--unit)) solid #2f5bff; outline-offset: calc(3 * var(--unit)); }
+.page [contenteditable] * { cursor: text; }
+
+/* ---------- Marks over the page ---------- */
+.studio-marks { position: absolute; inset: 0; z-index: 1000; overflow: clip; pointer-events: none; }
+.studio-hover, .studio-selected, .studio-drop { position: absolute; }
+.studio-hover { outline: calc(1 * var(--unit)) solid #2f5bff; }
+.studio-selected { outline: calc(2 * var(--unit)) solid #2f5bff; outline-offset: calc(-1 * var(--unit)); }
+/* The name of the selected widget. It is also a handle to drag it by. */
+.studio-name {
+  position: absolute;
+  bottom: 100%;
+  left: calc(-1 * var(--unit));
+  padding: calc(4 * var(--unit)) calc(8 * var(--unit));
+  font: 600 calc(11 * var(--unit)) / 1.2 system-ui, sans-serif;
+  white-space: nowrap;
+  color: #ffffff;
+  background: #2f5bff;
+  border-radius: calc(4 * var(--unit)) calc(4 * var(--unit)) 0 0;
+  pointer-events: auto;
+  cursor: grab;
+}
+/* At the very top of the page there is only room inside. */
+.studio-selected[data-top] > .studio-name { top: 0; bottom: auto; border-radius: 0 0 calc(4 * var(--unit)) 0; }
+/* Where a dragged widget will land: a line between two widgets, or a container. */
+.studio-drop { background: #2f5bff; border-radius: calc(2 * var(--unit)); }
+.studio-drop[data-inside] { background: rgba(47, 91, 255, 0.14); outline: calc(2 * var(--unit)) dashed #2f5bff; outline-offset: calc(-2 * var(--unit)); }
