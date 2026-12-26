@@ -1,10 +1,10 @@
 <!doctype html>
 <!--
   What: the answer to an address that does not exist.
-  Why:  without this file Cloudflare Pages answers every wrong address, even a missing script,
-        with the studio and "200 OK".
-  How:  both hosts look for the name 404.html. The page has no styles, because the security
-        headers allow none inside a page and the built style file has no fixed name.
+  Why:  without this file visitors get a bare error page that does not lead to the studio.
+  How:  both hosts look for the name 404.html, Cloudflare because wrangler.jsonc says so. The
+        page has no styles, because the security headers allow none inside a page and the built
+        style file has no fixed name.
 -->
 <html lang="en">
   <head>

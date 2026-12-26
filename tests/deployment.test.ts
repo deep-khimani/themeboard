@@ -3,7 +3,7 @@
  * Why:  the security headers are written down twice, and a difference would only show on the
  *       live site.
  * How:  reads the files the way the hosts do and compares them.
- * Connected files: public/_headers and .node-version (Cloudflare Pages), vercel.json and
+ * Connected files: public/_headers and .node-version (Cloudflare), vercel.json and
  *       package.json (Vercel), vite.config.ts (reads public/_headers).
  * Imports:
  *   - readFileSync: reads .node-version, which is plain text

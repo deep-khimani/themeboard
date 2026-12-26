@@ -40,24 +40,25 @@ The theme now appears in the Themes tab and works in every export. Don't rename 
 
 The build is a static site, so the free plans of both hosts below are enough. This repository is private, but anyone who has the address of the live site can read its HTML, CSS and JavaScript.
 
-### Cloudflare Pages
+### Cloudflare
 
-1. In the Cloudflare dashboard, go to **Workers & Pages** and select **Create application**. Follow the link to Cloudflare Pages at the bottom of the page, then select **Import an existing Git repository**.
+The site runs at https://themeboard.deepkhimani.workers.dev. It is a Cloudflare Worker that only hands out the built files, and its settings are in `wrangler.jsonc`. To set it up in another account:
+
+1. In the Cloudflare dashboard, go to **Workers & Pages**, select **Create application**, then **GitHub**.
 2. Connect GitHub. Under **Repository access**, choose **Only select repositories** and pick only this one.
-3. Select the repository, then **Begin setup**, and enter these values:
+3. Select the repository and enter these values:
 
    | Setting | Value |
    |---|---|
-   | Production branch | `main` |
-   | Framework preset | None |
+   | Name | `themeboard`, the same as in `wrangler.jsonc` |
    | Build command | `npm test && npm run build` |
-   | Build output directory | `dist` |
+   | Deploy command | `npx wrangler deploy` |
 
 4. Select **Save and Deploy**. From now on, every push to `main` updates the site, unless a test fails.
 
 The Node.js version comes from `.node-version`, and the security headers come from `public/_headers`.
 
-Cloudflare also builds all other branches and gives each one a public address. To turn this off, go to **Settings > Build > Branch control** in the project and set the preview branch to **None**.
+Cloudflare also builds all other branches. These builds get no public address, because `wrangler.jsonc` turns preview addresses off. To stop the builds too, go to **Settings > Build > Branch control** in the Worker and clear **Enable Preview Builds**.
 
 ### Vercel
 

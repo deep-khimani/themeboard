@@ -1,4 +1,4 @@
-# What: security headers for Cloudflare Pages.
+# What: security headers for Cloudflare.
 # Why:  they limit what a browser may load or run on this site.
 # How:  Cloudflare reads this file from the build output. vercel.json repeats the same headers
 #       for Vercel, and vite.config.ts reads this file for `npm run preview`.
