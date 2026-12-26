@@ -102,6 +102,14 @@ it('puts a text that is still being typed into the file that Ctrl+S saves', asyn
   expect(headingIn(await (file.mock.calls[0][0] as Blob).text())).toBe('New text');
 });
 
+it('says so when a typed text is too long', async () => {
+  await open('Old text');
+  const heading = type('x'.repeat(301));
+  act(() => heading.blur());
+  expect(onPage()).toBe('x'.repeat(300));
+  expect(shown.textContent).toContain('This text can hold 300 characters. The rest was cut off.');
+});
+
 it('asks before "New page" replaces the page', async () => {
   await open('My heading');
   confirm.mockReturnValue(false);

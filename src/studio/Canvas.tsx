@@ -272,7 +272,9 @@ function Frame({ project, info, device, preview, selectedId, openTabs, dispatch,
       for (const outer of movable) outer.draggable = true;
       // React expects the text it wrote. It draws the new one when the project changes.
       element.textContent = original;
-      const value = (field.long ? text.trimEnd() : text.replace(/\s+/g, ' ').trim()).slice(0, maxLength(field));
+      const typed = field.long ? text.trimEnd() : text.replace(/\s+/g, ' ').trim();
+      const value = typed.slice(0, maxLength(field));
+      if (value !== typed) onNotice(`This text can hold ${maxLength(field)} characters. The rest was cut off.`);
       if (value !== original) dispatch({ type: 'setProps', id: node!.id, props: { [key]: value }, at: Date.now() });
     };
     element.addEventListener('blur', finish, { signal: controller.signal });
