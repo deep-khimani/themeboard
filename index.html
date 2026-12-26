@@ -1,0 +1,23 @@
+<!doctype html>
+<!--
+  What: the page of the studio, the tool people build with.
+  Why:  Vite starts here and adds the built script and style files.
+  How:  React fills #root (see src/main.tsx). The canvas is a second page, canvas.html.
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Pick a theme, arrange widgets on a live canvas and download clean frontend code." />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <!-- The studio's own typeface. Each theme loads its fonts only when it is used. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap" />
+    <title>Themeboard</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

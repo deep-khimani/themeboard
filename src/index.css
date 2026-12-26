@@ -1,0 +1,94 @@
+/*
+ * What: the look of the studio itself: its colours, fonts and basic rules.
+ * Why:  the studio stays neutral, so that the design on the canvas gets the attention.
+ * How:  Tailwind CSS turns the utility classes in the studio's files into CSS. The names below
+ *       become classes such as bg-desk or text-mid. Pages on the canvas do not use this file.
+ * Connected files: main.tsx (loads it), App.tsx and studio/*.tsx (use the classes).
+ * Imports: tailwindcss, limited to the files that belong to the studio.
+ */
+@import 'tailwindcss' source('./studio');
+@source './App.tsx';
+
+@theme {
+  --font-sans: 'Hanken Grotesk', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+
+  /* Ink for text, mid for secondary text. Both reach 4.5:1 on white and on wash. */
+  --color-ink: #16181d;
+  --color-mid: #5a606d;
+  /* Hairlines, hover surfaces, and the desk the page lies on. */
+  --color-line: #e2e4ea;
+  --color-edge: #868d9b;
+  --color-wash: #f2f3f7;
+  --color-desk: #dcdfe6;
+  /* The one accent: selection, focus and links. */
+  --color-cobalt: #2f5bff;
+  --color-sky: #e8edff;
+  /* Warnings and errors */
+  --color-sand: #fff1d6;
+  --color-rust: #7c3f00;
+  --color-rose: #ffe9e6;
+  --color-ruby: #a5231a;
+
+  --shadow-pop: 0 1px 2px rgb(22 24 29 / 0.08), 0 12px 32px rgb(22 24 29 / 0.16);
+  --shadow-sheet: 0 1px 2px rgb(22 24 29 / 0.1), 0 18px 48px rgb(22 24 29 / 0.14);
+}
+
+@layer base {
+  /* The same clear focus ring everywhere. */
+  :focus-visible {
+    outline: 2px solid var(--color-cobalt);
+    outline-offset: 2px;
+  }
+  button,
+  summary {
+    cursor: pointer;
+  }
+  :disabled {
+    cursor: not-allowed;
+  }
+  /* The arrow of <summary> is drawn with an icon instead. */
+  summary {
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+}
+
+/* One text input style for the whole studio. */
+@utility input {
+  height: 32px;
+  width: 100%;
+  min-width: 0;
+  padding-inline: 9px;
+  font-size: 13px;
+  color: var(--color-ink);
+  background: white;
+  border: 1px solid var(--color-edge);
+  border-radius: 6px;
+
+  &::placeholder {
+    color: var(--color-mid);
+  }
+  &:focus-visible {
+    border-color: var(--color-cobalt);
+    outline-offset: 0;
+  }
+}
+
+/* The desk: a dotted sheet that the page lies on. */
+@utility desk {
+  background: radial-gradient(#c3c8d3 1px, transparent 1px) 0 0 / 18px 18px var(--color-desk);
+}
+
+/* People who ask for less motion get none. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
