@@ -26,6 +26,8 @@ export const WIDGET_TYPES = [
   'alert', 'dialog', 'progress', 'spinner', 'skeleton', 'tooltip',
   // Data display
   'accordion', 'accordionItem', 'badge', 'avatar', 'stat', 'table', 'timeline', 'rating', 'chart',
+  // Media
+  'image', 'icon', 'video', 'audio', 'carousel',
 ] as const;
 export type WidgetType = (typeof WIDGET_TYPES)[number];
 
