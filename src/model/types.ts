@@ -24,6 +24,8 @@ export const WIDGET_TYPES = [
   'navbar', 'tabs', 'tab', 'breadcrumbs', 'menu', 'dropdown', 'steps',
   // Feedback
   'alert', 'dialog', 'progress', 'spinner', 'skeleton', 'tooltip',
+  // Data display
+  'accordion', 'accordionItem', 'badge', 'avatar', 'stat', 'table', 'timeline', 'rating', 'chart',
 ] as const;
 export type WidgetType = (typeof WIDGET_TYPES)[number];
 
