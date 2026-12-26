@@ -1,0 +1,21 @@
+<!doctype html>
+<!--
+  What: the answer to an address that does not exist.
+  Why:  without this file Cloudflare Pages answers every wrong address, even a missing script,
+        with the studio and "200 OK".
+  How:  both hosts look for the name 404.html. The page has no styles, because the security
+        headers allow none inside a page and the built style file has no fixed name.
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Light or dark, as the visitor's system is set. -->
+    <meta name="color-scheme" content="light dark" />
+    <title>Page not found</title>
+  </head>
+  <body>
+    <h1>Page not found</h1>
+    <p><a href="/">Open Themeboard</a></p>
+  </body>
+</html>

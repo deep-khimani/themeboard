@@ -1,0 +1,16 @@
+# What: security headers for Cloudflare Pages.
+# Why:  they limit what a browser may load or run on this site.
+# How:  Cloudflare reads this file from the build output. vercel.json repeats the same headers
+#       for Vercel, and vite.config.ts reads this file for `npm run preview`.
+#       tests/deployment.test.ts fails when the copies differ.
+/*
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https: http:; media-src https: http:; frame-src 'self' https://www.youtube-nocookie.com https://player.vimeo.com; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'self'; object-src 'none'
+  Strict-Transport-Security: max-age=31536000
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Cross-Origin-Opener-Policy: same-origin
+
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
