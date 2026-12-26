@@ -16,6 +16,8 @@ export const WIDGET_TYPES = [
   'page',
   // Layout
   'section', 'stack', 'row', 'grid', 'card', 'divider', 'spacer',
+  // Typography
+  'heading', 'text', 'link', 'list', 'quote', 'code',
 ] as const;
 export type WidgetType = (typeof WIDGET_TYPES)[number];
 
