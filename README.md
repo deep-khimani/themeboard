@@ -1,5 +1,7 @@
 # Themeboard
 
+**Live site:** https://themeboard.deepkhimani.workers.dev
+
 Themeboard is a visual builder for web pages. Pick one of ten themes, arrange widgets on a live canvas, edit their content, styles and interactions, and preview the page at desktop, tablet and phone width. Then copy or download it as one HTML file, as separate HTML, CSS and JavaScript files, or as a React component.
 
 Everything runs in the browser: there is no server, database or account. The current project is saved in the browser's `localStorage`. To move it to another computer, download it as a project file and open that file there.
@@ -42,7 +44,7 @@ The build is a static site, so the free plans of both hosts below are enough. Th
 
 ### Cloudflare
 
-The site runs at https://themeboard.deepkhimani.workers.dev. It is a Cloudflare Worker that only hands out the built files, and its settings are in `wrangler.jsonc`. To set it up in another account:
+The live site is a Cloudflare Worker that only hands out the built files, and its settings are in `wrangler.jsonc`. To set it up in another account:
 
 1. In the Cloudflare dashboard, go to **Workers & Pages**, select **Create application**, then **GitHub**.
 2. Connect GitHub. Under **Repository access**, choose **Only select repositories** and pick only this one.
