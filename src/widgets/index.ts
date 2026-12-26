@@ -11,12 +11,13 @@
 import type { WidgetType } from '../model/types.ts';
 import { COMMON_FIELDS } from './common.ts';
 import type { Widget } from './define.ts';
+import { feedback } from './feedback.tsx';
 import { forms } from './forms.tsx';
 import { layout } from './layout.tsx';
 import { navigation } from './navigation.tsx';
 import { typography } from './typography.tsx';
 
-const all: Record<WidgetType, Widget> = { ...layout, ...typography, ...forms, ...navigation };
+const all: Record<WidgetType, Widget> = { ...layout, ...typography, ...forms, ...navigation, ...feedback };
 
 // A dialog is hidden until a button opens it. "Hidden at first" would keep it invisible even
 // then, while the browser blocks the rest of the page.

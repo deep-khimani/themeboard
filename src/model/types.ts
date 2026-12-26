@@ -22,6 +22,8 @@ export const WIDGET_TYPES = [
   'form', 'button', 'input', 'textarea', 'select', 'checkbox', 'radio', 'radioGroup', 'switch', 'slider', 'file',
   // Navigation
   'navbar', 'tabs', 'tab', 'breadcrumbs', 'menu', 'dropdown', 'steps',
+  // Feedback
+  'alert', 'dialog', 'progress', 'spinner', 'skeleton', 'tooltip',
 ] as const;
 export type WidgetType = (typeof WIDGET_TYPES)[number];
 
