@@ -6,7 +6,7 @@ Everything runs in the browser: there is no server, database or account. The cur
 
 ## Install and run
 
-You need Node.js 26.
+You need Node.js 26, version 26.15.1 or later. Earlier versions of Node.js 26 have a critical security hole.
 
 ```
 npm ci
