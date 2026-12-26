@@ -20,6 +20,8 @@ export const WIDGET_TYPES = [
   'heading', 'text', 'link', 'list', 'quote', 'code',
   // Forms. CSS is written in this order, so shared parts (button, input, checkbox) come first.
   'form', 'button', 'input', 'textarea', 'select', 'checkbox', 'radio', 'radioGroup', 'switch', 'slider', 'file',
+  // Navigation
+  'navbar', 'tabs', 'tab', 'breadcrumbs', 'menu', 'dropdown', 'steps',
 ] as const;
 export type WidgetType = (typeof WIDGET_TYPES)[number];
 
