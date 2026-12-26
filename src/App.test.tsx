@@ -4,8 +4,8 @@
  *
  * What: tests of everything in the studio that protects the user's work.
  * Why:  a lost page cannot be brought back, and a missing question would only be noticed too late.
- * How:  uses the whole studio like a person: "New page", opening a file, a click after a crash.
- *       happy-dom imitates the browser (the first line asks for it). The second line lets it
+ * How:  uses the whole studio like a person: typing on the page, Ctrl+S, "New page", closing the
+ *       tab. happy-dom imitates the browser (the first line asks for it). The second line lets it
  *       load canvas.html from this folder into the canvas.
  * Connected files: App.tsx, main.tsx, studio/Canvas.tsx, studio/Crash.tsx, canvas.html.
  * Imports:
@@ -48,6 +48,13 @@ const open = async (text: string) => {
   act(() => root.render(<App loaded={{ project: projectWith(text), canSave: true }} />));
   await act(() => new Promise((resolve) => shown.querySelector('iframe')!.addEventListener('load', resolve)));
 };
+/** Double-clicks the heading and types a new text, without leaving it. */
+const type = (text: string) => {
+  const heading = shown.querySelector('iframe')!.contentDocument!.querySelector<HTMLElement>('[data-edit]')!;
+  act(() => void heading.dispatchEvent(new MouseEvent('dblclick', { bubbles: true })));
+  heading.textContent = text;
+  return heading;
+};
 
 beforeEach(() => {
   vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
@@ -76,6 +83,23 @@ afterEach(() => {
   document.body.replaceChildren();
   vi.restoreAllMocks();
   vi.unstubAllGlobals();
+});
+
+it('saves a text that is still being typed when the tab closes', async () => {
+  await open('Old text');
+  type('New text');
+  act(() => void window.dispatchEvent(new Event('beforeunload', { cancelable: true })));
+  expect(headingIn(localStorage.getItem(SAVE_KEY))).toBe('New text');
+});
+
+it('puts a text that is still being typed into the file that Ctrl+S saves', async () => {
+  const file = vi.spyOn(URL, 'createObjectURL').mockReturnValue('blob:file');
+  // happy-dom would open the link instead of downloading it.
+  vi.spyOn(HTMLAnchorElement.prototype, 'click').mockReturnValue();
+  await open('Old text');
+  const heading = type('New text');
+  act(() => void heading.dispatchEvent(new KeyboardEvent('keydown', { key: 's', ctrlKey: true, bubbles: true })));
+  expect(headingIn(await (file.mock.calls[0][0] as Blob).text())).toBe('New text');
 });
 
 it('asks before "New page" replaces the page', async () => {

@@ -11,6 +11,7 @@
  *       App.tsx (uses it).
  * Imports:
  *   - React hooks, Dispatch, createPortal: state, side effects, drawing into the iframe
+ *   - flushSync: draws a change at once instead of a moment later
  *   - editCss: the styles for editing, as text
  *   - canvasCss: the styles of all widgets and themes
  *   - maxLength: how long a text may be
@@ -24,7 +25,7 @@
  *   - EmptyState: starter layouts while there are no widgets
  */
 import { useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState, type Dispatch, type RefObject } from 'react';
-import { createPortal } from 'react-dom';
+import { createPortal, flushSync } from 'react-dom';
 import editCss from '../canvas/edit.css?raw';
 import { canvasCss } from '../export/css.ts';
 import { maxLength } from '../model/schema.ts';
@@ -239,6 +240,9 @@ function Frame({ project, info, device, preview, selectedId, openTabs, dispatch,
     if (id) dispatch({ type: 'select', id });
   });
 
+  /** Puts the text that is still being typed into the project, at once. */
+  const storeTyping = () => flushSync(() => typing.current?.blur());
+
   /** Editing: a double click on a text lets the user type right there. */
   const onDoubleClick = useEffectEvent((event: Event) => {
     const widget = widgetAt(event);
@@ -272,6 +276,8 @@ function Frame({ project, info, device, preview, selectedId, openTabs, dispatch,
       if (value !== original) dispatch({ type: 'setProps', id: node!.id, props: { [key]: value }, at: Date.now() });
     };
     element.addEventListener('blur', finish, { signal: controller.signal });
+    // The tab may close before that. "capture" comes before auto-save, which then saves the text too.
+    window.addEventListener('beforeunload', storeTyping, { capture: true, signal: controller.signal });
     element.addEventListener(
       'keydown',
       ({ key: pressed, ctrlKey, metaKey }) => {
@@ -374,7 +380,15 @@ function Frame({ project, info, device, preview, selectedId, openTabs, dispatch,
       page.addEventListener('dragend', onDragEnd, options);
       page.addEventListener('drop', onDrop, options);
     }
-    page.addEventListener('keydown', onKey, options);
+    page.addEventListener(
+      'keydown',
+      (event) => {
+        // Ctrl+S also saves the text that is still being typed.
+        if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 's') storeTyping();
+        onKey(event);
+      },
+      options,
+    );
     return () => controller.abort();
   }, [frame, preview]);
 
