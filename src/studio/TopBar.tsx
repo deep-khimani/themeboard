@@ -3,10 +3,11 @@
  * Why:  the actions for the whole project belong in one place that never moves.
  * How:  a menu for files, the project name, the device switch, undo and redo, and the buttons
  *       for preview and export. The menu is a native popover, so it closes by itself.
- * Connected files: App.tsx (uses it and does the work).
+ * Connected files: App.tsx (uses it and does the work), favicon.svg (the logo).
  * Imports:
  *   - lucide icons: the buttons
  *   - ReactNode: type of content
+ *   - logo: the icon as a part of the script ("inline"), so it cannot fail to load by itself
  *   - MAX_NAME: the longest project name
  *   - DEVICES: names and widths of the devices
  *   - Breakpoint: the screen sizes
@@ -14,6 +15,7 @@
  */
 import { ChevronDown, Download, Eye, Monitor, PenLine, Redo2, Smartphone, Tablet, Undo2 } from 'lucide-react';
 import type { ReactNode } from 'react';
+import logo from '../favicon.svg?inline';
 import { MAX_NAME } from '../model/parse.ts';
 import { DEVICES } from '../model/styles.ts';
 import { BREAKPOINTS, type Breakpoint } from '../model/types.ts';
@@ -55,7 +57,7 @@ export function TopBar(props: TopBarProps) {
     <header className="grid h-[52px] flex-none grid-cols-[1fr_auto_1fr] items-center gap-4 border-b border-line bg-white px-2.5">
       <div className="flex min-w-0 items-center gap-1.5">
         <button type="button" popoverTarget="project-menu" aria-label="Project menu" title="Project menu" className="flex h-9 flex-none items-center gap-1 rounded-md px-1.5 hover:bg-wash">
-          <img src="./favicon.svg" alt="" width={24} height={24} />
+          <img src={logo} alt="" width={24} height={24} />
           <ChevronDown size={13} aria-hidden="true" />
         </button>
         <div id="project-menu" popover="auto" className="fixed top-12 left-2.5 m-0 w-60 rounded-lg border border-line bg-white p-1.5 text-ink shadow-pop">

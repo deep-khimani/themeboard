@@ -1,0 +1,23 @@
+/*
+ * What: tells Cloudflare how to publish the site.
+ * Why:  without this file Cloudflare guesses, and answers every wrong address with the studio,
+ *       which then stays empty.
+ * How:  the project is a Worker that only hands out the built files. Every deploy sets what is
+ *       written here, also when it was changed in the dashboard.
+ * Connected files: dist/ (written by `npm run build`), public/_headers (security headers),
+ *       public/404.html, README.md (the steps in the dashboard).
+ */
+{
+  // Must be the name of the Worker in the Cloudflare dashboard.
+  "name": "themeboard",
+  "compatibility_date": "2026-12-26",
+  "assets": {
+    "directory": "./dist",
+    // A wrong address shows 404.html.
+    "not_found_handling": "404-page"
+  },
+  // The free address, https://themeboard.<your subdomain>.workers.dev, is on.
+  "workers_dev": true,
+  // Versions that are not live yet get no public address.
+  "preview_urls": false
+}
