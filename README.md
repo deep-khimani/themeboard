@@ -40,7 +40,7 @@ The theme now appears in the Themes tab and works in every export. Don't rename 
 
 ## Deploy
 
-The build is a static site, so the free plans of both hosts below are enough. This repository is public, but anyone who has the address of the live site can read its HTML, CSS and JavaScript.
+The build is a static site, so the free plans of both hosts below are enough.
 
 ### Cloudflare
 
